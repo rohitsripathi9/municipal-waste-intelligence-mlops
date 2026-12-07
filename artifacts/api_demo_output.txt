@@ -1,0 +1,57 @@
+GET /health -> 200
+{
+  "status": "ok",
+  "model_name": "Ridge_Tuned_a1.0",
+  "registered_model": "MunicipalWasteVolumeModel",
+  "registered_version": "1",
+  "frozen": true
+}
+
+POST /predict (Valid 1 - Normal) -> 200
+Request: {"record_id": "DEMO_001", "households_served": 1200, "commercial_units": 85, "days_since_collection": 2.5, "previous_fill_level": 45.0, "footfall_index": 55.0, "recycling_participation": 35.0, "rainfall": 10.0, "public_event": 0}
+Response: {
+  "record_id": "DEMO_001",
+  "predicted_collection_volume_m3": 25.5224,
+  "unit": "cubic_metres",
+  "model_name": "Ridge_Tuned_a1.0"
+}
+
+POST /predict (Valid 2 - Festival/High) -> 200
+Request: {"record_id": "DEMO_002", "households_served": 2100, "commercial_units": 240, "days_since_collection": 3.5, "previous_fill_level": 72.0, "footfall_index": 88.0, "recycling_participation": 15.0, "rainfall": 20.0, "public_event": 1}
+Response: {
+  "record_id": "DEMO_002",
+  "predicted_collection_volume_m3": 60.8628,
+  "unit": "cubic_metres",
+  "model_name": "Ridge_Tuned_a1.0"
+}
+
+POST /predict (Invalid - Negative Households & Recycling > 80%) -> 422
+Request: {"record_id": "DEMO_BAD", "households_served": -50, "commercial_units": 40, "days_since_collection": 2.0, "previous_fill_level": 30.0, "footfall_index": 40.0, "recycling_participation": 95.0, "rainfall": 5.0, "public_event": 0}
+Response: {
+  "detail": [
+    {
+      "type": "value_error",
+      "loc": [
+        "body",
+        "households_served"
+      ],
+      "msg": "Value error, households_served cannot be negative",
+      "input": -50,
+      "ctx": {
+        "error": {}
+      }
+    },
+    {
+      "type": "value_error",
+      "loc": [
+        "body",
+        "recycling_participation"
+      ],
+      "msg": "Value error, recycling_participation cannot exceed 80%",
+      "input": 95.0,
+      "ctx": {
+        "error": {}
+      }
+    }
+  ]
+}

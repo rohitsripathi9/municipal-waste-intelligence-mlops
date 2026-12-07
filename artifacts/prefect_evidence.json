@@ -1,0 +1,61 @@
+{
+  "workflow_name": "waste-volume-mlops-pipeline",
+  "executed_at_utc": "2026-12-07T09:11:43.606607+00:00",
+  "status": "COMPLETED",
+  "selected_feature_set": "raw_plus_3_derived",
+  "best_model": {
+    "name": "Ridge_Tuned_a1.0",
+    "algorithm": "Ridge",
+    "feature_set": "raw_plus_3_derived",
+    "params": {
+      "alpha": 1.0
+    },
+    "val_rmse": 2.8004711416795174,
+    "val_mae": 2.223008450747981,
+    "val_r2": 0.9221816806294311,
+    "mlflow_run_id": "b4db7b7c971d45e49ee1e01389d0ad63",
+    "registered_model_name": "MunicipalWasteVolumeModel",
+    "registered_model_version": "1"
+  },
+  "locked_test_evaluation": {
+    "V1": {
+      "rows": 160,
+      "baseline_ridge": {
+        "rmse": 3.5573549926627104,
+        "mae": 2.846551381618201,
+        "r2": 0.8961196497222276
+      },
+      "best_model": {
+        "rmse": 3.213375399380319,
+        "mae": 2.5536519358218017,
+        "r2": 0.9152378581723438
+      }
+    },
+    "V2": {
+      "rows": 80,
+      "baseline_ridge": {
+        "rmse": 3.2149270530725724,
+        "mae": 2.565958363158704,
+        "r2": 0.8892643942918717
+      },
+      "best_model": {
+        "rmse": 2.8584672588841595,
+        "mae": 2.3451441155442625,
+        "r2": 0.9124590040214413
+      }
+    },
+    "Pooled": {
+      "rows": 240,
+      "baseline_ridge": {
+        "rmse": 3.446994103283928,
+        "mae": 2.7530203754650353,
+        "r2": 0.8999431902860673
+      },
+      "best_model": {
+        "rmse": 3.0995912625590907,
+        "mae": 2.484149329062622,
+        "r2": 0.9190951743269877
+      }
+    }
+  }
+}

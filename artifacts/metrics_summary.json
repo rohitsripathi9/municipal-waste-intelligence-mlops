@@ -1,0 +1,361 @@
+{
+  "data_versions": {
+    "V1": {
+      "rows": 800,
+      "seed": 42,
+      "train": 480,
+      "val": 160,
+      "test": 160
+    },
+    "V2": {
+      "rows": 400,
+      "seed": 43,
+      "train": 240,
+      "val": 80,
+      "test": 80
+    },
+    "pooled": {
+      "rows": 1200,
+      "train": 720,
+      "val": 240,
+      "test": 240
+    }
+  },
+  "feature_comparison": [
+    {
+      "feature_set": "raw_only",
+      "num_features": 8,
+      "val_rmse": 3.3129513558729577,
+      "val_mae": 2.59462782125847,
+      "val_r2": 0.8910945128257803
+    },
+    {
+      "feature_set": "raw_plus_2_derived",
+      "num_features": 10,
+      "val_rmse": 2.8009474382785062,
+      "val_mae": 2.224150386590454,
+      "val_r2": 0.9221552081175545
+    },
+    {
+      "feature_set": "raw_plus_3_derived",
+      "num_features": 11,
+      "val_rmse": 2.8004711416795174,
+      "val_mae": 2.223008450747981,
+      "val_r2": 0.9221816806294311
+    }
+  ],
+  "selected_feature_set": "raw_plus_3_derived",
+  "model_comparison": [
+    {
+      "name": "Ridge_Tuned_a1.0",
+      "algorithm": "Ridge",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "alpha": 1.0
+      },
+      "val_rmse": 2.8004711416795174,
+      "val_mae": 2.223008450747981,
+      "val_r2": 0.9221816806294311,
+      "run_id": "b4db7b7c971d45e49ee1e01389d0ad63"
+    },
+    {
+      "name": "Ridge_Tuned_a0.1",
+      "algorithm": "Ridge",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "alpha": 0.1
+      },
+      "val_rmse": 2.8006589671204836,
+      "val_mae": 2.2246589989580676,
+      "val_r2": 0.9221712418499812,
+      "run_id": "0b8e807b90f7487caefce152f128acd5"
+    },
+    {
+      "name": "Ridge_Tuned_a0.01",
+      "algorithm": "Ridge",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "alpha": 0.01
+      },
+      "val_rmse": 2.8006875706015495,
+      "val_mae": 2.2248287047274946,
+      "val_r2": 0.922169652092139,
+      "run_id": "ddce0b5008a54b0bb49058a011a206a9"
+    },
+    {
+      "name": "Ridge_Tuned_a10.0",
+      "algorithm": "Ridge",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "alpha": 10.0
+      },
+      "val_rmse": 2.8036850657204453,
+      "val_mae": 2.2128098323060144,
+      "val_r2": 0.9220029637864225,
+      "run_id": "4c28f2fa3335417d9d9bc17094a28a40"
+    },
+    {
+      "name": "GradientBoosting_n100_lr0.1_d3",
+      "algorithm": "GradientBoostingRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "max_depth": 3
+      },
+      "val_rmse": 3.305104206404043,
+      "val_mae": 2.6019914221172313,
+      "val_r2": 0.891609815003319,
+      "run_id": "65a8e6a5c7f3440e8b764d1827fbc9dc"
+    },
+    {
+      "name": "Ridge_Baseline_Raw",
+      "algorithm": "Ridge",
+      "feature_set": "raw_only",
+      "params": {
+        "alpha": 1.0
+      },
+      "val_rmse": 3.3129513558729577,
+      "val_mae": 2.59462782125847,
+      "val_r2": 0.8910945128257803,
+      "run_id": "9ecb6736392c4ea1b25f83a2af6bbb67"
+    },
+    {
+      "name": "GradientBoosting_n200_lr0.05_d3",
+      "algorithm": "GradientBoostingRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 3
+      },
+      "val_rmse": 3.3280580495060343,
+      "val_mae": 2.643580463129301,
+      "val_r2": 0.8900990543223325,
+      "run_id": "8951a08de4d14dee8ce976a8d98b4951"
+    },
+    {
+      "name": "GradientBoosting_n200_lr0.1_d3",
+      "algorithm": "GradientBoostingRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "max_depth": 3
+      },
+      "val_rmse": 3.344993808053409,
+      "val_mae": 2.626529310724273,
+      "val_r2": 0.8889776846742427,
+      "run_id": "9545225603d645479765b1434d040ed7"
+    },
+    {
+      "name": "GradientBoosting_n100_lr0.05_d3",
+      "algorithm": "GradientBoostingRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 3
+      },
+      "val_rmse": 3.4176844197877263,
+      "val_mae": 2.72023708042036,
+      "val_r2": 0.8840999666407382,
+      "run_id": "9e4523f1b92a4e89b4e9d55a4597ca21"
+    },
+    {
+      "name": "GradientBoosting_n200_lr0.05_d4",
+      "algorithm": "GradientBoostingRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 4
+      },
+      "val_rmse": 3.4323777818367387,
+      "val_mae": 2.752141512770666,
+      "val_r2": 0.8831012659764504,
+      "run_id": "cdfe5cbb56e04242a54b9f007eac7bfe"
+    },
+    {
+      "name": "GradientBoosting_n100_lr0.05_d4",
+      "algorithm": "GradientBoostingRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 4
+      },
+      "val_rmse": 3.4558719930943576,
+      "val_mae": 2.7774709402090623,
+      "val_r2": 0.8814954735694234,
+      "run_id": "e82cb501341e4bca84ca5f66da9f8f5c"
+    },
+    {
+      "name": "GradientBoosting_n100_lr0.1_d4",
+      "algorithm": "GradientBoostingRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "max_depth": 4
+      },
+      "val_rmse": 3.470365377768128,
+      "val_mae": 2.773035304448047,
+      "val_r2": 0.8804994105093744,
+      "run_id": "1a697ccdd456412eacfde867d1c30bd4"
+    },
+    {
+      "name": "GradientBoosting_n200_lr0.1_d4",
+      "algorithm": "GradientBoostingRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "max_depth": 4
+      },
+      "val_rmse": 3.5379135178523358,
+      "val_mae": 2.8262465598199724,
+      "val_r2": 0.8758021525016675,
+      "run_id": "2f5dbbd2ea544bb6a7767973637a95ce"
+    },
+    {
+      "name": "RandomForest_n200_dNone",
+      "algorithm": "RandomForestRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": "None",
+        "min_samples_leaf": 2
+      },
+      "val_rmse": 3.72249385822669,
+      "val_mae": 3.004136511378067,
+      "val_r2": 0.8625047726298367,
+      "run_id": "8a886599047441788926718d758cd19a"
+    },
+    {
+      "name": "RandomForest_n200_d14",
+      "algorithm": "RandomForestRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": "14",
+        "min_samples_leaf": 2
+      },
+      "val_rmse": 3.7233988157325784,
+      "val_mae": 3.005604117376398,
+      "val_r2": 0.8624379129023334,
+      "run_id": "51c0a7e5c5fe4bae872a021ce50defda"
+    },
+    {
+      "name": "RandomForest_n100_dNone",
+      "algorithm": "RandomForestRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": "None",
+        "min_samples_leaf": 2
+      },
+      "val_rmse": 3.751828079429153,
+      "val_mae": 3.032405427170097,
+      "val_r2": 0.8603292379715208,
+      "run_id": "acbfa45c833c439bbe0cc6c2f3ac7906"
+    },
+    {
+      "name": "RandomForest_n100_d14",
+      "algorithm": "RandomForestRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": "14",
+        "min_samples_leaf": 2
+      },
+      "val_rmse": 3.7552742553418437,
+      "val_mae": 3.0381693033804242,
+      "val_r2": 0.8600725358709774,
+      "run_id": "2e6aafa628cb4742a25284686fe22661"
+    },
+    {
+      "name": "RandomForest_n200_d8",
+      "algorithm": "RandomForestRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": "8",
+        "min_samples_leaf": 2
+      },
+      "val_rmse": 3.757908521700273,
+      "val_mae": 3.0336671063669085,
+      "val_r2": 0.8598761531452115,
+      "run_id": "0892130afa0c4a948b506d2d7aa71a54"
+    },
+    {
+      "name": "RandomForest_n100_d8",
+      "algorithm": "RandomForestRegressor",
+      "feature_set": "raw_plus_3_derived",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": "8",
+        "min_samples_leaf": 2
+      },
+      "val_rmse": 3.796267507443116,
+      "val_mae": 3.0667283907920053,
+      "val_r2": 0.8570009147464595,
+      "run_id": "4fe5ad7b5cce40a084c1dacafae94934"
+    }
+  ],
+  "best_model": {
+    "name": "Ridge_Tuned_a1.0",
+    "algorithm": "Ridge",
+    "feature_set": "raw_plus_3_derived",
+    "params": {
+      "alpha": 1.0
+    },
+    "val_rmse": 2.8004711416795174,
+    "val_mae": 2.223008450747981,
+    "val_r2": 0.9221816806294311,
+    "mlflow_run_id": "b4db7b7c971d45e49ee1e01389d0ad63",
+    "registered_model_name": "MunicipalWasteVolumeModel",
+    "registered_model_version": "1"
+  },
+  "locked_test_evaluation": {
+    "V1": {
+      "rows": 160,
+      "baseline_ridge": {
+        "rmse": 3.5573549926627104,
+        "mae": 2.846551381618201,
+        "r2": 0.8961196497222276
+      },
+      "best_model": {
+        "rmse": 3.213375399380319,
+        "mae": 2.5536519358218017,
+        "r2": 0.9152378581723438
+      }
+    },
+    "V2": {
+      "rows": 80,
+      "baseline_ridge": {
+        "rmse": 3.2149270530725724,
+        "mae": 2.565958363158704,
+        "r2": 0.8892643942918717
+      },
+      "best_model": {
+        "rmse": 2.8584672588841595,
+        "mae": 2.3451441155442625,
+        "r2": 0.9124590040214413
+      }
+    },
+    "Pooled": {
+      "rows": 240,
+      "baseline_ridge": {
+        "rmse": 3.446994103283928,
+        "mae": 2.7530203754650353,
+        "r2": 0.8999431902860673
+      },
+      "best_model": {
+        "rmse": 3.0995912625590907,
+        "mae": 2.484149329062622,
+        "r2": 0.9190951743269877
+      }
+    }
+  }
+}

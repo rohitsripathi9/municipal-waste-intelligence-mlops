@@ -1,0 +1,12 @@
+{
+  "tracking_uri": "sqlite:///C:/Users/Marslec/.gemini/antigravity/scratch/municipal-waste-intelligence-mlops/mlflow.db",
+  "experiment_name": "municipal_waste_volume_set09",
+  "experiment_id": "1",
+  "total_runs": 22,
+  "registered_model": {
+    "name": "MunicipalWasteVolumeModel",
+    "version": "1",
+    "run_id": "b4db7b7c971d45e49ee1e01389d0ad63",
+    "source": "runs:/b4db7b7c971d45e49ee1e01389d0ad63/model"
+  }
+}

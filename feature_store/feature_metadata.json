@@ -1,0 +1,58 @@
+{
+  "raw_features": [
+    "households_served",
+    "commercial_units",
+    "days_since_collection",
+    "previous_fill_level",
+    "footfall_index",
+    "recycling_participation",
+    "rainfall",
+    "public_event"
+  ],
+  "derived_features": [
+    "household_collection_load",
+    "commercial_footfall_load",
+    "effective_fill_pressure"
+  ],
+  "feature_sets": {
+    "raw_only": [
+      "households_served",
+      "commercial_units",
+      "days_since_collection",
+      "previous_fill_level",
+      "footfall_index",
+      "recycling_participation",
+      "rainfall",
+      "public_event"
+    ],
+    "raw_plus_2_derived": [
+      "households_served",
+      "commercial_units",
+      "days_since_collection",
+      "previous_fill_level",
+      "footfall_index",
+      "recycling_participation",
+      "rainfall",
+      "public_event",
+      "household_collection_load",
+      "commercial_footfall_load"
+    ],
+    "raw_plus_3_derived": [
+      "households_served",
+      "commercial_units",
+      "days_since_collection",
+      "previous_fill_level",
+      "footfall_index",
+      "recycling_participation",
+      "rainfall",
+      "public_event",
+      "household_collection_load",
+      "commercial_footfall_load",
+      "effective_fill_pressure"
+    ]
+  },
+  "target": "collection_volume_m3",
+  "v1_rows": 800,
+  "v2_rows": 400,
+  "pooled_rows": 1200
+}
